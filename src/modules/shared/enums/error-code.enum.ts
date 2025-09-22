@@ -1,0 +1,16 @@
+export enum ErrorCodeEnum {
+    ALREADY_EXISTS = 'AlreadyExists',
+    NOT_FOUND = 'NotFound',
+    NO_RANDOM_USER = 'NoRandomUser',
+    NO_RANDOM_QUESTION = 'NoRandomQuestion',
+    ALREADY_ACCEPTED = 'AlreadyAccepted',
+    ROUND_LIMIT = 'RoundLimit',
+    CANT_CREATE = 'CantCreate',
+    CANT_PLAY = 'CantPlay',
+    ALREADY_FRIENDS = 'AlreadyFriends',
+    WRONG_PASSWORD = 'WrongPassword',
+    NO_ANSWERS = 'NoAnswers',
+    NO_CORRECT_ANSWER = 'NoCorrectAnswer',
+    NO_FILE = 'NoFile',
+    FAILED_UPLOAD = 'FailedUpload',
+}

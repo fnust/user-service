@@ -1,0 +1,65 @@
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { Type } from 'class-transformer';
+import { IsInt, IsNumber, IsOptional, Max, Min } from 'class-validator';
+
+export interface IUniversalPaginationDto {
+    page: number;
+    limit: number;
+    skip: number;
+}
+
+export interface IPaginationOutputDto {
+    limit: number;
+    page: number;
+    total: number;
+}
+
+export class UniversalPaginationDto {
+    @IsOptional()
+    @Min(1)
+    @IsInt()
+    @Type(() => Number)
+    @ApiPropertyOptional()
+    page: number = 1;
+
+    @IsOptional()
+    @Min(1)
+    @Max(500)
+    @IsInt()
+    @Type(() => Number)
+    @ApiPropertyOptional()
+    limit: number = 15;
+
+    get skip(): number {
+        return (this.page - 1) * this.limit;
+    }
+}
+
+export class PaginationOutputDto {
+    constructor(total: number, limit: number, page: number) {
+        this.total = total;
+        this.limit = limit;
+        this.page = page;
+    }
+
+    @ApiProperty({
+        title: 'Общее количество',
+        example: 100,
+    })
+    @IsNumber()
+    total: number;
+
+    @ApiProperty({
+        title: 'Лимит',
+        example: 15,
+    })
+    @IsNumber()
+    limit: number;
+
+    @ApiProperty({
+        title: 'Страница',
+        example: 1,
+    })
+    @IsNumber()
+    page: number;
+}
